@@ -973,6 +973,7 @@ def apply_file_patches(kodi_home: Path) -> list[str]:
         (PATCHES / "IncludesDefaultSkinSettings.xml", skin / "1080i" / "IncludesDefaultSkinSettings.xml"),
         (PATCHES / "Custom_1119_Category2_Hub.xml", skin / "1080i" / "Custom_1119_Category2_Hub.xml"),
         (PATCHES / "Custom_1117_Categories_Hub.xml", skin / "1080i" / "Custom_1117_Categories_Hub.xml"),
+        (PATCHES / "shortcuts" / "10000-1.DATA.xml", skin / "shortcuts" / "10000-1.DATA.xml"),
         (PATCHES / "shortcuts" / "movies.DATA.xml", skin / "shortcuts" / "movies.DATA.xml"),
         (PATCHES / "shortcuts" / "shows.DATA.xml", skin / "shortcuts" / "shows.DATA.xml"),
         (PATCHES / "shortcuts" / "searchmenu.DATA.xml", skin / "shortcuts" / "searchmenu.DATA.xml"),
@@ -1075,6 +1076,11 @@ def verify_live_profile(kodi_home: Path) -> list[str]:
     ok("Path_Cast uses AniList helper", "info=cast" in info_paths and ANILIST_HELPER_ID in info_paths)
     ok("hub/category section uses AniList helper", ANILIST_HELPER_ID in hub)
     ok("Path_MyList → trakt_favorites shape", "info=trakt_favorites" in paths)
+    home = (skin / "shortcuts" / "10000-1.DATA.xml").read_text(encoding="utf-8")
+    ok(
+        "Home rows follow the dedup priority (Continue, My List, Airing, Last Season, Trending, Popular, Top Rated, Upcoming)",
+        re.findall(r"\$VAR\[DefWidget(\d*)Name\]", home) == ["", "6", "2", "5", "1", "3", "4", "7"],
+    )
     ok("DefWidget1 → trakt_trending tv", "info=trakt_trending" in paths and "tmdb_type=tv" in paths)
     ok("hub labels avoid Trakt LOCALIZE ids", "$LOCALIZE[31337]" not in hub and "$LOCALIZE[31326]" not in hub)
     ok("hub labels avoid IMDB LOCALIZE ids", "$LOCALIZE[31277]" not in hub and "$LOCALIZE[31443]" not in hub)

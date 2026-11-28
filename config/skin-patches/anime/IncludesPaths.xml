@@ -509,6 +509,22 @@
 	<variable name="DefWidget5Name">
 		<value>Last Season</value>
     </variable>
+
+	<variable name="DefWidget6Content">
+		<value>plugin://plugin.video.8nime.bingie.helper/?info=trakt_favorites&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]&amp;tmdb_type=both&amp;sort_by=added&amp;sort_how=desc</value>
+    </variable>
+
+	<variable name="DefWidget6Name">
+		<value>My List</value>
+    </variable>
+
+	<variable name="DefWidget7Content">
+		<value>plugin://plugin.video.8nime.bingie.helper/?info=anilist_upcoming&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]&amp;tmdb_type=tv</value>
+    </variable>
+
+	<variable name="DefWidget7Name">
+		<value>Upcoming</value>
+    </variable>
 	
 	<variable name="DefMovieHubContent">
 		<value>plugin://plugin.video.8nime.bingie.helper/?info=trakt_userlist&amp;list_slug=new-movies&amp;list_name=New+Movies&amp;plugin_category=New+Movies&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
