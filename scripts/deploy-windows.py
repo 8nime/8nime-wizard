@@ -60,25 +60,28 @@ ADDON_ZIPS = [
     "https://raw.githubusercontent.com/8nime/8nime-repo/main/repo/repository.8nime-1.0.0.zip",
     f"{BINGIE_BASE}/repository.bingie/repository.bingie-1.0.0.zip",
     f"{BINGIE_BASE}/skin.bingie/skin.bingie-2.0.2.zip",
-    f"{BINGIE_BASE}/plugin.video.tmdb.bingie.helper/plugin.video.tmdb.bingie.helper-1.0.2.zip",
+    f"{BINGIE_BASE}/plugin.video.tmdb.bingie.helper/plugin.video.tmdb.bingie.helper-1.0.3.zip",
     f"{BINGIE_BASE}/script.bingie.helper/script.bingie.helper-1.1.2.zip",
     f"{BINGIE_BASE}/script.bingie.toolbox/script.bingie.toolbox-1.0.0.zip",
     f"{BINGIE_BASE}/script.bingie.widgets/script.bingie.widgets-1.0.1.zip",
-    f"{BINGIE_BASE}/script.module.bingie/script.module.bingie-1.0.0.zip",
+    f"{BINGIE_BASE}/script.module.bingie/script.module.bingie-1.0.1.zip",
     f"{BINGIE_BASE}/plugin.program.autocompletion/plugin.program.autocompletion-2.1.3.zip",
     f"{BINGIE_BASE}/resource.images.studios.coloured/resource.images.studios.coloured-1.0.0012.zip",
     f"{BINGIE_BASE}/script.skin.helper.colorpicker/script.skin.helper.colorpicker-2.0.3.zip",
     f"{BINGIE_BASE}/script.skin.helper.skinbackup/script.skin.helper.skinbackup-1.0.22.zip",
     f"{KODI_MIRROR}/script.skinshortcuts/script.skinshortcuts-2.0.3.zip",
-    f"{HOOTY_BASE}/repo/zips/plugin.video.otaku/plugin.video.otaku-5.2.99.zip",
+    f"{HOOTY_BASE}/repo/zips/plugin.video.otaku/plugin.video.otaku-5.3.4.zip",
     f"{HOOTY_BASE}/repo/zips/context.otaku/context.otaku-1.0.35.zip",
+    # "Otaku Testing": separate addon (own id/settings), selectable as a playback provider.
+    f"{HOOTY_BASE}/repo/zips/plugin.video.otaku.testing/plugin.video.otaku.testing-5.3.4.zip",
+    f"{HOOTY_BASE}/repo/zips/context.otaku.testing/context.otaku.testing-1.0.35.zip",
     f"{HOOTY_BASE}/repository.hooty-1.0.zip",
     # WatchNixtoons2 free source (deps script.module.requests/six already below).
     # Bundled so the build ships with a working alternate backend for the helper.
-    f"{DEXE_BASE}/zips/plugin.video.watchnixtoons2/plugin.video.watchnixtoons2-0.14.18.zip",
+    f"{DEXE_BASE}/zips/plugin.video.watchnixtoons2/plugin.video.watchnixtoons2-0.14.24.zip",
     # FANime F free source (deps simplejson/requests/beautifulsoup4/six already
     # below). Scrapes animixplay/gogoanime.
-    f"{ANIMANIAC_BASE}/plugin.video.fanimef/plugin.video.fanimef-1.1.8.zip",
+    f"{ANIMANIAC_BASE}/plugin.video.fanimef/plugin.video.fanimef-1.2.0.zip",
     # YouTube (official) for trailers. Deps: script.module.requests (below),
     # inputstreamhelper (below); pysocks is optional. Seeded to skip its
     # first-run setup wizard (see build-anime.py).
@@ -91,7 +94,7 @@ ADDON_ZIPS = [
     # v21.5.19 installed", no load error), so we bundle that. Matches the
     # kodi.binary.instance.inputstream 3.3.0 interface. The "+" in the path is
     # %2B-encoded so urllib hits the right per-platform mirror dir.
-    f"{KODI_MIRROR}/inputstream.adaptive%2Bwindows-x86_64/inputstream.adaptive-21.5.19.zip",
+    f"{KODI_MIRROR}/inputstream.adaptive%2Bwindows-x86_64/inputstream.adaptive-21.5.25.zip",
 ]
 
 # Python modules required by Bingie/Otaku (verified omega mirror versions)
@@ -284,10 +287,12 @@ ENABLE_ADDONS = [
     # enable_addons pass against a live profile flips it on as well.
     "inputstream.adaptive",
     "plugin.video.otaku",
+    "plugin.video.otaku.testing",
     "plugin.video.tmdb.bingie.helper",
     "plugin.program.8nime.wizard",
     "plugin.program.autocompletion",
     "context.otaku",
+    "context.otaku.testing",
     "repository.8nime",
     "repository.bingie",
     "repository.hooty",

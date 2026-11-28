@@ -388,6 +388,15 @@
 		<value>plugin://plugin.video.8nime.bingie.helper/?info=discover&amp;sort_by=popularity.desc&amp;tmdb_type=tv&amp;with_genres=Slice%20of%20Life&amp;with_id=False&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
     </variable>
 	
+	<variable name="EcchiTVShowsWidget">
+        <value condition="!String.IsEmpty(Skin.String(EcchiTVShows.path))">$INFO[Skin.String(EcchiTVShows.path)]</value>
+        <value>$VAR[EcchiTVShows]</value>
+    </variable>
+	
+	<variable name="EcchiTVShows">
+		<value>plugin://plugin.video.8nime.bingie.helper/?info=discover&amp;sort_by=popularity.desc&amp;tmdb_type=tv&amp;with_genres=Ecchi&amp;with_id=False&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbBingieHelper.Widgets.Reload)]</value>
+    </variable>
+	
 	<variable name="HistoryWarMoviesWidget">
         <value condition="!String.IsEmpty(Skin.String(HistoryWarMovies.path))">$INFO[Skin.String(HistoryWarMovies.path)]</value>
         <value>$VAR[HistoryWarMovies]</value>

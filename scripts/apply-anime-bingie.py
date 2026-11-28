@@ -23,7 +23,7 @@ ANILIST_HELPER_ID = "plugin.video.8nime.bingie.helper"
 WIZARD_ID = "plugin.program.8nime.wizard"
 HOOTY_OTAKU = (
     "https://raw.githubusercontent.com/Goldenfreddy0703/repository.hooty/master"
-    "/repo/zips/plugin.video.otaku/plugin.video.otaku-5.2.99.zip"
+    "/repo/zips/plugin.video.otaku/plugin.video.otaku-5.3.4.zip"
 )
 HOOTY_CONTEXT = (
     "https://raw.githubusercontent.com/Goldenfreddy0703/repository.hooty/master"
@@ -35,7 +35,7 @@ DEXE_REPO = (
 )
 OPTIKLEAN = (
     "https://raw.githubusercontent.com/deklica/repo.dexe/master"
-    "/zips/plugin.program.optiklean/plugin.program.optiklean-2.3.0.zip"
+    "/zips/program.optiklean/plugin.program.optiklean-2.3.0.zip"
 )
 OPTIKLEAN_ID = "plugin.program.optiklean"
 DEXE_REPO_ID = "repository.dexe"
@@ -222,13 +222,13 @@ def merge_settings_snippet(settings_xml: Path, snippet_xml: Path) -> int:
 def otaku_addon_version(kodi_home: Path) -> str:
     addon_xml = kodi_home / "addons" / "plugin.video.otaku" / "addon.xml"
     if not addon_xml.exists():
-        return "5.2.99"
+        return "5.3.4"
     text = addon_xml.read_text(encoding="utf-8")
     match = re.search(
         r'<addon id="plugin\.video\.otaku"[^>]*\bversion="([^"]+)"',
         text,
     )
-    return match.group(1) if match else "5.2.99"
+    return match.group(1) if match else "5.3.4"
 
 
 def merge_otaku_settings(settings_xml: Path, snippet_xml: Path, kodi_home: Path | None = None) -> int:
@@ -687,6 +687,46 @@ def patch_category_search_sort_blade(kodi_home: Path) -> bool:
         "\t\t\t\t</control>\n\n"
     )
     path.write_text(text.replace(anchor, anchor + buttons, 1), encoding="utf-8")
+    return True
+
+
+def patch_category_genre_blade(kodi_home: Path) -> bool:
+    """Add a Genre selector to the Videos side-blade filter rail (id 8804).
+
+    Sits right after Sort by (8803) on the same dir_* AniList browses (Show all
+    series / movies / specials). RunScript opens a genre picker; the helper then
+    Container.Updates the listing with &genre=<name> (page reset to 1) and the route
+    sends it to AniList as includedGenres, so the filter is server-side across the
+    whole catalogue -- not just the loaded page. Idempotent (skips if 8804 present);
+    needs the Search/Sort buttons already in place (anchors on 8803).
+    """
+    path = kodi_home / "addons" / "skin.bingie" / "1080i" / "MyVideoNav.xml"
+    if not path.exists():
+        return False
+    text = path.read_text(encoding="utf-8")
+    if 'id="8804"' in text:
+        return False
+    anchor = (
+        "\t\t\t\t\t<onclick>RunScript(plugin.video.8nime.bingie.helper,action=catsort,path=$INFO[Container.FolderPath])</onclick>\n"
+        "\t\t\t\t</control>\n\n"
+    )
+    if text.count(anchor) != 1:
+        return False
+    gate = (
+        "String.StartsWith(Container.FolderPath,plugin://plugin.video.8nime.bingie.helper)"
+        " + String.Contains(Container.FolderPath,info=dir_)"
+    )
+    button = (
+        '\t\t\t\t<control type="button" id="8804">\n'
+        "\t\t\t\t\t<!-- 8nime: Filter this category by genre (server-side AniList) -->\n"
+        "\t\t\t\t\t<include>SideBladeMenuButton</include>\n"
+        "\t\t\t\t\t<label>Genre</label>\n"
+        f"\t\t\t\t\t<visible>{gate}</visible>\n"
+        "\t\t\t\t\t<onclick>ClearProperty(ShowViewSubMenu,Home)</onclick>\n"
+        "\t\t\t\t\t<onclick>RunScript(plugin.video.8nime.bingie.helper,action=catgenre,path=$INFO[Container.FolderPath])</onclick>\n"
+        "\t\t\t\t</control>\n\n"
+    )
+    path.write_text(text.replace(anchor, anchor + button, 1), encoding="utf-8")
     return True
 
 
@@ -1182,10 +1222,10 @@ def verify_live_profile(kodi_home: Path) -> list[str]:
         ok("Custom_1109_BingieSearch.xml present", False)
 
     cat_hub = (skin / "1080i" / "Custom_1119_Category2_Hub.xml").read_text(encoding="utf-8")
-    ok("category hub has 15 genre tiles", cat_hub.count('<item id="') == 15)
+    ok("category hub has 16 genre tiles", cat_hub.count('<item id="') == 16)
     ok(
         "category tiles stash AniList path (categorypath) for 1117",
-        cat_hub.count("SetProperty(categorypath,") == 15
+        cat_hub.count("SetProperty(categorypath,") == 16
         and "plugin.video.otaku" not in cat_hub,
     )
     cat_browse = (skin / "1080i" / "Custom_1117_Categories_Hub.xml").read_text(encoding="utf-8")
@@ -1193,6 +1233,13 @@ def verify_live_profile(kodi_home: Path) -> list[str]:
         "1117 browse is single AniList-driven container (no stale category soup)",
         "Window(Home).Property(categorypath)" in cat_browse
         and "String.IsEqual(Window(Home).Property(category)," not in cat_browse,
+    )
+    ok(
+        "1117 grid is not capped by the skin's 1_widgetlimit (25) and carries the pager click rule",
+        'limit="100"' in cat_browse
+        and "Skin.String(1_widgetlimit)" not in cat_browse.split("<content", 1)[-1].split("</content>", 1)[0]
+        and "ListItem.Property(pager)" in cat_browse
+        and "pager=true" in cat_browse,
     )
     ok(
         "1117 browse uses AniList helper (not TMDb/Otaku)",
@@ -1482,15 +1529,20 @@ def write_wizard_settings(kodi_home: Path) -> bool:
     """Pre-populate wizard state so first-run prompts are skipped."""
     addon_data = kodi_home / "userdata" / "addon_data" / WIZARD_ID
     settings = addon_data / "settings.xml"
+    # Kodi 21 settings-values format (version="2": value as element text, no
+    # type= attribute). The legacy form (<settings> + type="bool") is rejected with
+    # "failed to determine setting values from old format", so EVERY get_setting()
+    # fell back to its default -> first_install=true / installed=false -> the
+    # first-run + build-install prompts reappeared on every Kodi launch.
     content = (
-        "<settings>\n"
-        '    <setting id="first_install" type="bool">false</setting>\n'
-        '    <setting id="installed" type="text">true</setting>\n'
-        '    <setting id="buildname" type="text">8nime</setting>\n'
-        '    <setting id="buildversion" type="text">1.0.0</setting>\n'
-        '    <setting id="disableupdate" type="bool">true</setting>\n'
-        '    <setting id="autoclean" type="bool">false</setting>\n'
-        '    <setting id="wizardlog" type="bool">false</setting>\n'
+        '<settings version="2">\n'
+        '    <setting id="first_install">false</setting>\n'
+        '    <setting id="installed">true</setting>\n'
+        '    <setting id="buildname">8nime</setting>\n'
+        '    <setting id="buildversion">1.0.0</setting>\n'
+        '    <setting id="disableupdate">true</setting>\n'
+        '    <setting id="autoclean">false</setting>\n'
+        '    <setting id="wizardlog">false</setting>\n'
         "</settings>\n"
     )
     if settings.exists() and settings.read_text(encoding="utf-8") == content:
@@ -1537,6 +1589,8 @@ def apply(kodi_home: Path | None = None, verify_live: bool = True) -> None:
         print("  patched MyVideoNav.xml (added Change provider to options drawer)")
     if patch_category_search_sort_blade(kodi_home):
         print("  patched MyVideoNav.xml (added Search + Sort to category options drawer)")
+    if patch_category_genre_blade(kodi_home):
+        print("  patched MyVideoNav.xml (added Genre selector to category filter rail)")
     if patch_hide_native_sort_filter(kodi_home):
         print("  patched MyVideoNav.xml (hid native Sort/Filter on episode + category views)")
     if patch_episode_preview_reset(kodi_home):

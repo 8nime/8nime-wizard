@@ -46,15 +46,42 @@
                  discover path in Window(Home).Property(categorypath); this one container
                  loads it for every genre (replaces the stock per-category condition soup,
                  whose tokens never matched the anime tiles -> empty categories). -->
-            <include content="widget_base_categories">
-                <param name="widgetPath" value="$INFO[Window(Home).Property(categorypath)]" />
-                <param name="widgetLimit" value="$INFO[Skin.String(1_widgetlimit)]" />
-                <param name="widgetTarget" value="$INFO[Skin.String(1_widgettarget)]" />
-                <param name="widgetSortBy" value="$INFO[Skin.String(1_widgetsortby)]" />
-                <param name="widgetSortOrder" value="$INFO[Skin.String(1_widgetsortorder)]" />
-                <param name="widgetTags" value="1_WidgetTagOverlayDefault" />
-                <param name="widgetStyle" value="1_widget_layout_categories" />
-            </include>
+            <!-- The grid is built here (not via widget_base_categories) so it can carry the
+                 pager click rule. Everything else mirrors that include:
+                   * newest first (&sort_by=primary_release_date.desc) = "Latest";
+                   * 30 per page (&limit=30). The container limit is 100, NOT the skin's
+                     1_widgetlimit (25): that cut each page to 25 and hid the Next tile.
+                     &pager=true: the helper appends Previous /
+                     Next tiles that carry the target page in ListItem.Property(pager_page);
+                   * Kodi keeps the focused INDEX across a content refresh, so after a page
+                     change focus would stay on the old row/tile. Two delayed SetFocus alarms
+                     (1s, then 3s for slow devices) send it back to the first result once
+                     the new page has loaded. The 1119 tiles do the same when a category opens.
+                   * &page= follows Window(Home).Property(categorypage); changing it
+                     re-evaluates this path, so the container reloads that page. The 1119
+                     genre tiles reset it to 1. -->
+            <control type="panel" id="117">
+                <visible>Container(117).IsUpdating + Control.IsVisible(117) | Integer.IsGreater(Container(117).NumItems,0)</visible>
+                <orientation>vertical</orientation>
+                <width>1804</width>
+                <include>ScrollTime</include>
+                <preloaditems>5</preloaditems>
+                <onleft>back</onleft>
+                <include content="WidgetBaseBingieIncludes">
+                    <param name="widgetid" value="117" />
+                </include>
+                <include>WidgetsBaseAnimation</include>
+                <onfocus>ClearProperty(Animation,home)</onfocus>
+                <include content="1_widget_layout_categories">
+                    <param name="widgetid" value="117" />
+                    <param name="widgetTags" value="1_WidgetTagOverlayDefault" />
+                    <param name="height" value="474" />
+                </include>
+                <onclick condition="String.IsEqual(Container(117).ListItem.Property(pager),next) | String.IsEqual(Container(117).ListItem.Property(pager),prev)">SetProperty(categorypage,$INFO[Container(117).ListItem.Property(pager_page)],home)</onclick>
+                <onclick condition="String.IsEqual(Container(117).ListItem.Property(pager),next) | String.IsEqual(Container(117).ListItem.Property(pager),prev)">AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
+                <onclick condition="String.IsEqual(Container(117).ListItem.Property(pager),next) | String.IsEqual(Container(117).ListItem.Property(pager),prev)">AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
+                <content browse="never" sortby="$INFO[Skin.String(1_widgetsortby)]" sortorder="$INFO[Skin.String(1_widgetsortorder)]" limit="100" target="$INFO[Skin.String(1_widgettarget)]">$INFO[Window(Home).Property(categorypath)]&amp;sort_by=primary_release_date.desc&amp;limit=30&amp;pager=true&amp;page=$INFO[Window(Home).Property(categorypage)]</content>
+            </control>
 <!-- Empty Category -->
             <control type="label">
                 <top>-99</top>

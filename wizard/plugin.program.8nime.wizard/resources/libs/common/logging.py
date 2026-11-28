@@ -32,10 +32,10 @@ from resources.libs.common.config import CONFIG
 
 try:  # Python 3
     from urllib.parse import urlencode
-    from urllib.request import FancyURLopener
+    from urllib.request import Request, urlopen
 except ImportError:  # Python 2
     from urllib import urlencode
-    from urllib import FancyURLopener
+    from urllib2 import Request, urlopen
 
 
 URL = 'https://paste.ubuntu.com/'
@@ -314,8 +314,21 @@ def copy_to_clipboard(txt):
         # return False, "Error Sending Email."
 
 
-class LogURLopener(FancyURLopener):
+class LogURLopener(object):
+    """POST helper for the log uploader.
+
+    Was a urllib.request.FancyURLopener subclass; that class is deprecated since
+    Python 3.3 and REMOVED in the Python bundled with Kodi 22, so importing it killed
+    the wizard's startup service ("cannot import name 'FancyURLopener'") on every
+    launch. urlopen() follows redirects and exposes the final .url the same way.
+    """
     version = '{0}: {1}'.format(CONFIG.ADDON_ID, CONFIG.ADDON_VERSION)
+
+    def open(self, url, data=None):
+        if isinstance(data, str):
+            data = data.encode('utf-8')
+        req = Request(url, data=data, headers={'User-Agent': self.version})
+        return urlopen(req, timeout=30)
 
 
 def show_result(message, url=None):

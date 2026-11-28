@@ -25,10 +25,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_KODI = Path(
-    "/mnt/c/Users/bruno/AppData/Local/Packages/"
-    "XBMCFoundation.Kodi_4n2hpmxwrvr6p/LocalCache/Roaming/Kodi"
-)
+DEFAULT_KODI = Path("/mnt/c/Users/bruno/AppData/Roaming/Kodi")  # Kodi 21.3 desktop install (the Store/UWP build was replaced)
 DEFAULT_HELPER = ROOT.parent / "8nime-bingie-helper"
 # These live in the Roaming profile and are safe to wipe — Kodi's bundled system
 # addons live in the install/app package dir, not here, and are not touched.

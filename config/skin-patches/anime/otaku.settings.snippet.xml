@@ -8,5 +8,5 @@
     <setting id="simkl.enabled" default="true">false</setting>
     <setting id="showchangelog" default="true">1</setting>
     <setting id="first_time" default="true">false</setting>
-    <setting id="version" default="true">5.2.99</setting>
+    <setting id="version" default="true">5.3.4</setting>
 </settings>

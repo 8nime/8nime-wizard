@@ -153,6 +153,28 @@ def slim_build(addons_dir: Path) -> None:
         print(f"  slimmed resource.images.studios.coloured: -{mb:.0f} MB (Textures.xbt)")
 
 
+def patch_py314_compat(addons_dir: Path) -> None:
+    """Fix third-party addons that break on Kodi 22's Python (3.14).
+
+    plugin.video.fanimef (FANime F) does `import cgi` for one cgi.parse_qs call. The
+    cgi module was removed in Python 3.13 (and cgi.parse_qs itself in 3.8), so the
+    addon failed to import at all on Kodi 22. urllib.parse.parse_qs is the drop-in.
+    Idempotent; skipped silently when the addon is absent or already patched.
+    """
+    target = addons_dir / "plugin.video.fanimef" / "resources" / "libs" / "common_addon.py"
+    if not target.exists():
+        return
+    text = target.read_text(encoding="utf-8")
+    if "import cgi\n" not in text:
+        return
+    patched = text.replace("import cgi\n", "from urllib.parse import parse_qs as _parse_qs\n", 1)
+    patched = patched.replace("cgi.parse_qs(", "_parse_qs(")
+    if "cgi." in patched:
+        print("  WARNING: fanimef still references cgi.* after patch -- upstream changed?")
+    target.write_text(patched, encoding="utf-8")
+    print("  patched plugin.video.fanimef for Python 3.13+ (cgi -> urllib.parse)")
+
+
 # Exact Kodi 21 (Omega) Addons33 schema — pulled verbatim from a real profile so
 # Kodi accepts the DB (version row 33) instead of migrating/recreating it (which
 # would wipe our enabled state). Kodi repopulates `addons`/`repo`/etc. from the
@@ -171,6 +193,14 @@ CREATE UNIQUE INDEX idxUpdate_rules ON update_rules(addonID, updateRule);
 CREATE UNIQUE INDEX ix_addonlinkrepo_1 ON addonlinkrepo ( idAddon, idRepo );
 CREATE UNIQUE INDEX ix_addonlinkrepo_2 ON addonlinkrepo ( idRepo, idAddon );
 """
+
+
+# Add-ons Kodi must NEVER auto-update from the official repo, because the skin is
+# built against the exact pinned version. skin.bingie is written for Skin Shortcuts
+# v2: Kodi's auto-update pulled 3.x and the skin refused to load ("This skin is built
+# for Skin Shortcuts v2"). update_rules.updateRule 1 = USER_DISABLED_AUTO_UPDATE.
+NO_AUTO_UPDATE = ("script.skinshortcuts",)
+UPDATE_RULE_NO_AUTO_UPDATE = 1
 
 
 def write_addons_db(userdata: Path, addons_dir: Path) -> int:
@@ -206,9 +236,14 @@ def write_addons_db(userdata: Path, addons_dir: Path) -> int:
         "VALUES (?, 1, ?, ?, '', '', 0)",
         [(aid, now, now) for aid in addon_ids],
     )
+    conn.executemany(
+        "INSERT INTO update_rules (addonID, updateRule) VALUES (?, ?)",
+        [(aid, UPDATE_RULE_NO_AUTO_UPDATE) for aid in NO_AUTO_UPDATE],
+    )
     conn.commit()
     conn.close()
-    print(f"  wrote Addons33.db with {len(addon_ids)} addon(s) enabled")
+    print(f"  wrote Addons33.db with {len(addon_ids)} addon(s) enabled; "
+          f"auto-update off for {', '.join(NO_AUTO_UPDATE)}")
     return len(addon_ids)
 
 
@@ -219,7 +254,7 @@ def stage_wizard(addons_dir: Path) -> None:
         shutil.rmtree(dest)
     shutil.copytree(src, dest)
     deploy.sync_hosted_configs(dest)
-    # Keep the shipped uservar (real raw URLs, AUTOINSTALL/AUTOUPDATE/ENABLE=Yes).
+    # Keep the shipped uservar (real raw URLs, AUTOINSTALL/AUTOUPDATE=Yes, ENABLE=No).
     # patch_uservar_local is a dev-only override and is intentionally NOT used.
 
 
@@ -359,6 +394,7 @@ def main() -> int:
         set_build_version(userdata, args.version)
         print("\n[5/6] Slimming, enabling addons, pruning cache...")
         slim_build(addons_dir)
+        patch_py314_compat(addons_dir)
         write_addons_db(userdata, addons_dir)
         shutil.rmtree(packages_dir, ignore_errors=True)
         print("\n[6/6] Zipping build...")

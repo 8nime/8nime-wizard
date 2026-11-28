@@ -57,7 +57,8 @@ REPOZIPURL = BASE_URL + '/zips/repository.8nime/'
 #########################################################
 # Notification Window                                   #
 #########################################################
-ENABLE = 'Yes'
+# 'No': never pop the "Welcome to 8nime" Remind-Me/Dismiss dialog on Kodi start.
+ENABLE = 'No'
 NOTIFICATION = BASE_URL + '/notify.txt'
 HEADERTYPE = 'Text'
 FONTHEADER = 'Font14'

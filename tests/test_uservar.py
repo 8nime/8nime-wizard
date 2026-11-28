@@ -68,8 +68,9 @@ class TestTheme:
 
 
 class TestNotification:
-    def test_notification_enabled(self):
-        assert uservar.ENABLE == "Yes"
+    def test_startup_notification_disabled(self):
+        # The "Welcome to 8nime" Remind-Me/Dismiss dialog must not pop on every launch.
+        assert uservar.ENABLE == "No"
 
     def test_header_message_contains_8nime(self):
         assert "8nime" in uservar.HEADERMESSAGE
