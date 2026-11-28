@@ -177,8 +177,11 @@
 						<label>$VAR[BingieDialogInfoPlot]</label>
 					</control>
 					
-                    <!-- more details -->
+                    <!-- more details: hidden until the details container (17195) has loaded, then fades in
+                         (it used to show "Unknown" in Director/Writer/... while the data was still loading) -->
 					<control type="grouplist">
+						<visible>Integer.IsGreater(Container(17195).NumItems,0)</visible>
+						<animation effect="fade" start="0" end="100" time="350" delay="60">Visible</animation>
 						<animation effect="fade" start="100" end="0" time="200">Conditional</animation>
 						<orientation>vertical</orientation>
 						<height max="255">auto</height>
@@ -1427,7 +1430,9 @@
 					<!-- more details -->
 					<control type="grouplist">
 						<animation effect="fade" start="100" end="0" time="300" condition="!String.IsEmpty(Window.Property(AdditionalInfo))">Conditional</animation>
-						<visible>!String.IsEqual(Window.Property(AdditionalInfo),set)</visible>
+						<!-- hidden until the details container (17195) has loaded, then fades in -->
+						<visible>!String.IsEqual(Window.Property(AdditionalInfo),set) + Integer.IsGreater(Container(17195).NumItems,0)</visible>
+						<animation effect="fade" start="0" end="100" time="350" delay="60">Visible</animation>
 						<orientation>vertical</orientation>
 						<height max="255">auto</height>
 						<width>800</width>
