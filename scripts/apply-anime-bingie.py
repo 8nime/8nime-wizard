@@ -1251,6 +1251,10 @@ def verify_live_profile(kodi_home: Path) -> list[str]:
         not re.search(r"String\.IsEqual\(Container\(17195\)\.ListItem\.Property\((OnMyList|MyRating)\),\w+\)(?! \+ String\.IsEqual\(Container\(17195\)\.ListItem\.Property\(tmdb_id\))", dlg),
     )
     ok(
+        "info dialog favourite + like/dislike buttons fade in only once THIS entry has loaded",
+        dlg.count("transparent until THIS entry has loaded") == 3,
+    )
+    ok(
         "1117 browse uses AniList helper (not TMDb/Otaku)",
         "plugin.video.otaku" not in cat_browse
         and "plugin.video.tmdb.bingie.helper" not in cat_browse,
