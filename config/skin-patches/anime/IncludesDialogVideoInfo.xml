@@ -177,13 +177,12 @@
 						<label>$VAR[BingieDialogInfoPlot]</label>
 					</control>
 					
-                    <!-- more details: hidden until the details container (17195) has loaded THE ENTRY THE DIALOG WAS
-                         OPENED FOR (its tmdb_id must match the dialog item's), then fades in. Before, it showed
-                         "Unknown" while loading, and the PREVIOUS entry's data when switching entries (the
-                         container keeps the old item until the new one arrives). Empty dialog id = no gate. -->
+                    <!-- more details: block transparent until THIS entry has loaded (the details container 17195 must hold
+                         the entry the dialog was opened for: tmdb_id match), then it fades in. Opacity, not visibility, so the
+                         block keeps its space and the rows below do not jump. It used to show "Unknown" while loading and
+                         the PREVIOUS entry's data when switching entries. Empty dialog id = no gate. -->
 					<control type="grouplist">
-						<visible>Integer.IsGreater(Container(17195).NumItems,0) + [String.IsEqual(Container(17195).ListItem.Property(tmdb_id),ListItem.Property(tmdb_id)) | String.IsEmpty(ListItem.Property(tmdb_id))]</visible>
-						<animation effect="fade" start="0" end="100" time="350" delay="60">Visible</animation>
+						<animation effect="fade" start="100" end="0" time="250" condition="![Integer.IsGreater(Container(17195).NumItems,0) + [String.IsEqual(Container(17195).ListItem.Property(tmdb_id),ListItem.Property(tmdb_id)) | String.IsEmpty(ListItem.Property(tmdb_id))]]">Conditional</animation>
 						<animation effect="fade" start="100" end="0" time="200">Conditional</animation>
 						<orientation>vertical</orientation>
 						<height max="255">auto</height>
@@ -1434,9 +1433,9 @@
 					<!-- more details -->
 					<control type="grouplist">
 						<animation effect="fade" start="100" end="0" time="300" condition="!String.IsEmpty(Window.Property(AdditionalInfo))">Conditional</animation>
-						<!-- hidden until 17195 has loaded THIS entry (tmdb_id match), then fades in -->
-						<visible>!String.IsEqual(Window.Property(AdditionalInfo),set) + Integer.IsGreater(Container(17195).NumItems,0) + [String.IsEqual(Container(17195).ListItem.Property(tmdb_id),ListItem.Property(tmdb_id)) | String.IsEmpty(ListItem.Property(tmdb_id))]</visible>
-						<animation effect="fade" start="0" end="100" time="350" delay="60">Visible</animation>
+						<!-- block transparent until 17195 has loaded THIS entry (tmdb_id match), then fades in; no layout shift -->
+						<visible>!String.IsEqual(Window.Property(AdditionalInfo),set)</visible>
+						<animation effect="fade" start="100" end="0" time="250" condition="![Integer.IsGreater(Container(17195).NumItems,0) + [String.IsEqual(Container(17195).ListItem.Property(tmdb_id),ListItem.Property(tmdb_id)) | String.IsEmpty(ListItem.Property(tmdb_id))]]">Conditional</animation>
 						<orientation>vertical</orientation>
 						<height max="255">auto</height>
 						<width>800</width>

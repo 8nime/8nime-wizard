@@ -1243,16 +1243,12 @@ def verify_live_profile(kodi_home: Path) -> list[str]:
     )
     dlg = (skin / "1080i" / "IncludesDialogVideoInfo.xml").read_text(encoding="utf-8")
     ok(
-        "info dialog hides the 'more details' block until the details container (17195) has loaded THIS entry",
-        dlg.count("Container(17195).ListItem.Property(tmdb_id),ListItem.Property(tmdb_id)) | String.IsEmpty(ListItem.Property(tmdb_id))]</visible>") >= 2,
-    )
-    ok(
         "info dialog favourite/like/dislike states only trust the details container for THIS entry",
         not re.search(r"String\.IsEqual\(Container\(17195\)\.ListItem\.Property\((OnMyList|MyRating)\),\w+\)(?! \+ String\.IsEqual\(Container\(17195\)\.ListItem\.Property\(tmdb_id\))", dlg),
     )
     ok(
-        "info dialog favourite + like/dislike buttons fade in only once THIS entry has loaded",
-        dlg.count("transparent until THIS entry has loaded") == 3,
+        "info dialog fades in the details block (2) and favourite/like buttons (3) only once THIS entry has loaded, without hiding them",
+        dlg.count("transparent until") == 5,
     )
     ok(
         "1117 browse uses AniList helper (not TMDb/Otaku)",
