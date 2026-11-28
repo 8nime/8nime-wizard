@@ -5,7 +5,7 @@
 	     sets ListItem.Property(OnMyList)=true on a title already on the AniList
 	     PLANNING list (= My List); the detail dialog's 17195 loader carries the same. -->
 	<variable name="Anime_Favorite_Label">
-		<value condition="String.IsEqual(ListItem.Property(OnMyList),true) | String.IsEqual(Container(17195).ListItem.Property(OnMyList),true)">[CAPITALIZE]Remove From Favorite[/CAPITALIZE]</value>
+		<value condition="String.IsEqual(ListItem.Property(OnMyList),true) | [String.IsEqual(Container(17195).ListItem.Property(OnMyList),true) + String.IsEqual(Container(17195).ListItem.Property(tmdb_id),ListItem.Property(tmdb_id))]">[CAPITALIZE]Remove From Favorite[/CAPITALIZE]</value>
 		<value>[CAPITALIZE]Add To Favorite[/CAPITALIZE]</value>
 	</variable>
 	<include name="BingieAltInfo">
@@ -707,7 +707,7 @@
                                 <visible>$EXP[IsTvShowDBTypeNoFallback] | $EXP[IsMovieDBTypeNoFallback]</visible>
 								<visible>Skin.HasSetting(AddToFavorites) | String.IsEmpty(ListItem.DBID)</visible>
 								<!-- 8nime: icon swaps plus/minus with My List membership via the selected state; VAR is not honoured inside radio textures. -->
-								<selected>String.IsEqual(ListItem.Property(OnMyList),true) | String.IsEqual(Container(17195).ListItem.Property(OnMyList),true)</selected>
+								<selected>String.IsEqual(ListItem.Property(OnMyList),true) | [String.IsEqual(Container(17195).ListItem.Property(OnMyList),true) + String.IsEqual(Container(17195).ListItem.Property(tmdb_id),ListItem.Property(tmdb_id))]</selected>
 								<textureradioonfocus colordiffuse="$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]">dialogs/videoinfo/info/minus.png</textureradioonfocus>
 								<textureradioofffocus colordiffuse="$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]">dialogs/videoinfo/info/plus.png</textureradioofffocus>
 								<textureradioonnofocus colordiffuse="$INFO[Skin.String(BingieButtonTextColor)]">dialogs/videoinfo/info/minus.png</textureradioonnofocus>
@@ -1635,7 +1635,7 @@
 									<radiowidth>31</radiowidth>
 									<radioheight>30</radioheight>
 									<!-- 8nime: lit bright white when the helper reports this title is Liked (MyRating). -->
-									<selected>String.IsEqual(Container(17195).ListItem.Property(MyRating),like) | String.IsEqual(ListItem.Property(MyRating),like)</selected>
+									<selected>[String.IsEqual(Container(17195).ListItem.Property(MyRating),like) + String.IsEqual(Container(17195).ListItem.Property(tmdb_id),ListItem.Property(tmdb_id))] | String.IsEqual(ListItem.Property(MyRating),like)</selected>
 									<textureradioonfocus colordiffuse="$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]">special://skin/extras/media/rate/thumbs_up_filled.png</textureradioonfocus>
 									<textureradioofffocus colordiffuse="$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]">bingie/rate/thumbs_up.png</textureradioofffocus>
 									<textureradioonnofocus colordiffuse="ffffffff">special://skin/extras/media/rate/thumbs_up_filled.png</textureradioonnofocus>
@@ -1659,7 +1659,7 @@
 									<radiowidth>31</radiowidth>
 									<radioheight>30</radioheight>
 									<!-- 8nime: lit bright white when the helper reports this title is Disliked (MyRating). -->
-									<selected>String.IsEqual(Container(17195).ListItem.Property(MyRating),dislike) | String.IsEqual(ListItem.Property(MyRating),dislike)</selected>
+									<selected>[String.IsEqual(Container(17195).ListItem.Property(MyRating),dislike) + String.IsEqual(Container(17195).ListItem.Property(tmdb_id),ListItem.Property(tmdb_id))] | String.IsEqual(ListItem.Property(MyRating),dislike)</selected>
 									<textureradioonfocus flipy="true" colordiffuse="$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]">special://skin/extras/media/rate/thumbs_up_filled.png</textureradioonfocus>
 									<textureradioofffocus flipy="true" colordiffuse="$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]">bingie/rate/thumbs_up.png</textureradioofffocus>
 									<textureradioonnofocus flipy="true" colordiffuse="ffffffff">special://skin/extras/media/rate/thumbs_up_filled.png</textureradioonnofocus>
@@ -1953,7 +1953,7 @@
 								<visible>Skin.HasSetting(AddToFavorites) | String.IsEmpty(ListItem.DBID)</visible>
 								<include>Bingie_InfoDialog_Button_Default_Defs</include>
                                 <!-- 8nime: icon swaps plus/minus with My List membership via the selected state; VAR is not honoured inside radio textures. -->
-                                <selected>String.IsEqual(ListItem.Property(OnMyList),true) | String.IsEqual(Container(17195).ListItem.Property(OnMyList),true)</selected>
+                                <selected>String.IsEqual(ListItem.Property(OnMyList),true) | [String.IsEqual(Container(17195).ListItem.Property(OnMyList),true) + String.IsEqual(Container(17195).ListItem.Property(tmdb_id),ListItem.Property(tmdb_id))]</selected>
                                 <textureradioonfocus colordiffuse="$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]">dialogs/videoinfo/info/minus.png</textureradioonfocus>
                                 <textureradioofffocus colordiffuse="$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]">dialogs/videoinfo/info/plus.png</textureradioofffocus>
                                 <textureradioonnofocus colordiffuse="$INFO[Skin.String(BingieButtonTextColor)]">dialogs/videoinfo/info/minus.png</textureradioonnofocus>
