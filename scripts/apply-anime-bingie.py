@@ -1251,6 +1251,10 @@ def verify_live_profile(kodi_home: Path) -> list[str]:
         dlg.count("transparent until") == 5,
     )
     ok(
+        "info dialog buttons read the instant local-first state (8nime.LocalState.*) before the details container",
+        dlg.count("Window(Home).Property(8nime.LocalState.OnMyList)") + dlg.count("Window(Home).Property(8nime.LocalState.MyRating)") >= 5,
+    )
+    ok(
         "1117 browse uses AniList helper (not TMDb/Otaku)",
         "plugin.video.otaku" not in cat_browse
         and "plugin.video.tmdb.bingie.helper" not in cat_browse,
