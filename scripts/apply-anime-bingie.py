@@ -1243,8 +1243,8 @@ def verify_live_profile(kodi_home: Path) -> list[str]:
     )
     dlg = (skin / "1080i" / "IncludesDialogVideoInfo.xml").read_text(encoding="utf-8")
     ok(
-        "info dialog hides the 'more details' block until the details container (17195) has loaded",
-        dlg.count("Integer.IsGreater(Container(17195).NumItems,0)</visible>") >= 2,
+        "info dialog hides the 'more details' block until the details container (17195) has loaded THIS entry",
+        dlg.count("Container(17195).ListItem.Property(tmdb_id),ListItem.Property(tmdb_id)) | String.IsEmpty(ListItem.Property(tmdb_id))]</visible>") >= 2,
     )
     ok(
         "1117 browse uses AniList helper (not TMDb/Otaku)",
