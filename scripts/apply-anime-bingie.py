@@ -1255,6 +1255,12 @@ def verify_live_profile(kodi_home: Path) -> list[str]:
         dlg.count("Window(Home).Property(8nime.LocalState.OnMyList)") + dlg.count("Window(Home).Property(8nime.LocalState.MyRating)") >= 5,
     )
     ok(
+        "info dialog buttons set the local state optimistically on click (no Python round trip)",
+        dlg.count("SetProperty(8nime.LocalState.OnMyList,$VAR[Anime_Toggled_OnMyList],Home)") == 2
+        and "SetProperty(8nime.LocalState.MyRating,like,Home)" in dlg
+        and "SetProperty(8nime.LocalState.MyRating,dislike,Home)" in dlg,
+    )
+    ok(
         "1117 browse uses AniList helper (not TMDb/Otaku)",
         "plugin.video.otaku" not in cat_browse
         and "plugin.video.tmdb.bingie.helper" not in cat_browse,

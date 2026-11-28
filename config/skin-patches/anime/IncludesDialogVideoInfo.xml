@@ -8,6 +8,11 @@
 		<value condition="String.IsEqual(ListItem.Property(OnMyList),true) | [[String.IsEqual(Window(Home).Property(8nime.LocalState.id),ListItem.Property(tmdb_id)) + String.IsEqual(Window(Home).Property(8nime.LocalState.OnMyList),true)] | [!String.IsEqual(Window(Home).Property(8nime.LocalState.id),ListItem.Property(tmdb_id)) + [String.IsEqual(Container(17195).ListItem.Property(OnMyList),true) + String.IsEqual(Container(17195).ListItem.Property(tmdb_id),ListItem.Property(tmdb_id))]]]">[CAPITALIZE]Remove From Favorite[/CAPITALIZE]</value>
 		<value>[CAPITALIZE]Add To Favorite[/CAPITALIZE]</value>
 	</variable>
+	<!-- 8nime: optimistic toggle: the OPPOSITE of the favourite state the button shows now. -->
+	<variable name="Anime_Toggled_OnMyList">
+		<value condition="String.IsEqual(ListItem.Property(OnMyList),true) | [[String.IsEqual(Window(Home).Property(8nime.LocalState.id),ListItem.Property(tmdb_id)) + String.IsEqual(Window(Home).Property(8nime.LocalState.OnMyList),true)] | [!String.IsEqual(Window(Home).Property(8nime.LocalState.id),ListItem.Property(tmdb_id)) + [String.IsEqual(Container(17195).ListItem.Property(OnMyList),true) + String.IsEqual(Container(17195).ListItem.Property(tmdb_id),ListItem.Property(tmdb_id))]]]">false</value>
+		<value>true</value>
+	</variable>
 	<include name="BingieAltInfo">
 			<control type="group"> 				
 				<!-- background -->
@@ -728,6 +733,8 @@
                                 <radioposx>14</radioposx>
                                 <radiowidth>22</radiowidth>
                                 <radioheight>22</radioheight>
+									<onclick condition="!String.IsEmpty(ListItem.Property(tmdb_id))">SetProperty(8nime.LocalState.OnMyList,$VAR[Anime_Toggled_OnMyList],Home)</onclick>
+									<onclick condition="!String.IsEmpty(ListItem.Property(tmdb_id))">SetProperty(8nime.LocalState.id,$INFO[ListItem.Property(tmdb_id)],Home)</onclick>
                                 <onclick condition="!String.IsEmpty(ListItem.Property(tmdb_id))">RunScript(plugin.video.8nime.bingie.helper,sync_trakt,tmdb_id=$INFO[ListItem.Property(tmdb_id)],mal_id=$INFO[ListItem.Property(mal_id)],$VAR[Path_Param_Type],sync_type=watchlist)</onclick>
 								<onclick condition="String.IsEmpty(ListItem.Property(tmdb_id))">RunScript(plugin.video.8nime.bingie.helper,sync_trakt,tmdb_id=$INFO[Container(17195).ListItem.Property(tmdb_id)],mal_id=$INFO[Container(17195).ListItem.Property(mal_id)],$VAR[Path_Param_Type],sync_type=watchlist)</onclick>
                             </control>
@@ -1643,6 +1650,9 @@
 									<textureradioofffocus colordiffuse="$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]">bingie/rate/thumbs_up.png</textureradioofffocus>
 									<textureradioonnofocus colordiffuse="ffffffff">special://skin/extras/media/rate/thumbs_up_filled.png</textureradioonnofocus>
 									<textureradiooffnofocus colordiffuse="$INFO[Skin.String(BingieButtonTextColor)]">bingie/rate/thumbs_up.png</textureradiooffnofocus>
+									<onclick>SetProperty(8nime.LocalState.id,$INFO[ListItem.Property(tmdb_id)],Home)</onclick>
+									<onclick>SetProperty(8nime.LocalState.OnMyList,true,Home)</onclick>
+									<onclick>SetProperty(8nime.LocalState.MyRating,like,Home)</onclick>
 								    <onclick condition="String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)">RunScript(plugin.video.8nime.bingie.helper,sync_trakt,tmdb_id=$INFO[Container(17195).ListItem.Property(tmdb_id)],mal_id=$INFO[Container(17195).ListItem.Property(mal_id)],$VAR[Path_Param_Type],sync_type=like)</onclick>
 									<onclick condition="String.IsEqual(ListItem.DBType,episode)">RunScript(plugin.video.8nime.bingie.helper,sync_trakt,tmdb_id=$INFO[Container(17195).ListItem.Property(tmdb_id)],type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$INFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode],sync_type=like)</onclick>									
 									<ondown>51</ondown>
@@ -1667,6 +1677,9 @@
 									<textureradioofffocus flipy="true" colordiffuse="$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]">bingie/rate/thumbs_up.png</textureradioofffocus>
 									<textureradioonnofocus flipy="true" colordiffuse="ffffffff">special://skin/extras/media/rate/thumbs_up_filled.png</textureradioonnofocus>
 									<textureradiooffnofocus flipy="true" colordiffuse="$INFO[Skin.String(BingieButtonTextColor)]">bingie/rate/thumbs_up.png</textureradiooffnofocus>
+									<onclick>SetProperty(8nime.LocalState.id,$INFO[ListItem.Property(tmdb_id)],Home)</onclick>
+									<onclick>ClearProperty(8nime.LocalState.OnMyList,Home)</onclick>
+									<onclick>SetProperty(8nime.LocalState.MyRating,dislike,Home)</onclick>
 								    <onclick condition="String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)">RunScript(plugin.video.8nime.bingie.helper,sync_trakt,tmdb_id=$INFO[Container(17195).ListItem.Property(tmdb_id)],mal_id=$INFO[Container(17195).ListItem.Property(mal_id)],$VAR[Path_Param_Type],sync_type=dislike)</onclick>
 									<onclick condition="String.IsEqual(ListItem.DBType,episode)">RunScript(plugin.video.8nime.bingie.helper,sync_trakt,tmdb_id=$INFO[Container(17195).ListItem.Property(tmdb_id)],type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$INFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode],sync_type=dislike)</onclick>									
 									<ondown>51</ondown>
@@ -1689,6 +1702,9 @@
 									<textureradioofffocus colordiffuse="$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]">bingie/rate/remove.png</textureradioofffocus>
 									<textureradioonnofocus colordiffuse="$INFO[Skin.String(BingieButtonTextColor)]">bingie/rate/remove.png</textureradioonnofocus>
 									<textureradiooffnofocus colordiffuse="$INFO[Skin.String(BingieButtonTextColor)]">bingie/rate/remove.png</textureradiooffnofocus>								    
+									<onclick>SetProperty(8nime.LocalState.id,$INFO[ListItem.Property(tmdb_id)],Home)</onclick>
+									<onclick>ClearProperty(8nime.LocalState.OnMyList,Home)</onclick>
+									<onclick>ClearProperty(8nime.LocalState.MyRating,Home)</onclick>
 									<onclick condition="String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)">RunScript(plugin.video.8nime.bingie.helper,sync_trakt,tmdb_id=$INFO[Container(17195).ListItem.Property(tmdb_id)],mal_id=$INFO[Container(17195).ListItem.Property(mal_id)],$VAR[Path_Param_Type],sync_type=reset)</onclick>
 									<onclick condition="String.IsEqual(ListItem.DBType,episode)">RunScript(plugin.video.8nime.bingie.helper,sync_trakt,tmdb_id=$INFO[Container(17195).ListItem.Property(tmdb_id)],type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$INFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode],sync_type=reset)</onclick>
 									<ondown>51</ondown>
@@ -1969,6 +1985,8 @@
 								<radioposy>22</radioposy>
                                 <radiowidth>22</radiowidth>
                                 <radioheight>22</radioheight>
+									<onclick condition="!String.IsEmpty(ListItem.Property(tmdb_id))">SetProperty(8nime.LocalState.OnMyList,$VAR[Anime_Toggled_OnMyList],Home)</onclick>
+									<onclick condition="!String.IsEmpty(ListItem.Property(tmdb_id))">SetProperty(8nime.LocalState.id,$INFO[ListItem.Property(tmdb_id)],Home)</onclick>
                                 <onclick condition="!String.IsEmpty(ListItem.Property(tmdb_id))">RunScript(plugin.video.8nime.bingie.helper,sync_trakt,tmdb_id=$INFO[ListItem.Property(tmdb_id)],mal_id=$INFO[ListItem.Property(mal_id)],$VAR[Path_Param_Type],sync_type=favorites)</onclick>
 								<onclick condition="String.IsEmpty(ListItem.Property(tmdb_id))">RunScript(plugin.video.8nime.bingie.helper,sync_trakt,tmdb_id=$INFO[Container(17195).ListItem.Property(tmdb_id)],mal_id=$INFO[Container(17195).ListItem.Property(mal_id)],$VAR[Path_Param_Type],sync_type=favorites)</onclick>
                             </control>
