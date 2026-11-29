@@ -1137,6 +1137,11 @@ def verify_live_profile(kodi_home: Path) -> list[str]:
         "AniListBingieHelper.HasToken" not in dialog_info_data,
     )
     ok(
+        "IncludesDialogVideoInfo.xml: 'Try another source' buttons run play_alt in both refresh blocks",
+        dialog_info_data.count("action=play_alt,tmdb_id=") == 7
+        and dialog_info_data.count("<label>Try another source</label>") == 2,
+    )
+    ok(
         "powermenu.DATA.xml: '8nime settings' opens helper settings",
         "<label>8nime settings</label>" in power_data
         and "Addon.OpenSettings(%s)" % ANILIST_HELPER_ID in power_data,

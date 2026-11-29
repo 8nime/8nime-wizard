@@ -924,6 +924,33 @@
 								<onclick condition="$EXP[IsMovieDBType]">Runscript(plugin.video.8nime.bingie.helper,refresh_details,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=movie)</onclick>
 								<onclick condition="$EXP[IsEpisodeDBType]">Runscript(plugin.video.8nime.bingie.helper,refresh_details,type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$INFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])</onclick>
 							</control> 							
+							<!-- Try another source: one-shot playback provider pick -->
+							<control type="radiobutton" id="613">
+								<visible>Skin.HasSetting(videoinfo_button_refresh)</visible>
+								<visible>String.StartsWith(ListItem.FolderPath,plugin://plugin.video.8nime.bingie.helper)</visible>
+								<visible>!$EXP[IsSetDBType]</visible>
+								<include content="Bingie_InfoDialog_Button_Texture">
+									<param name="radiotexture" value="dialogs/videoinfo/info/play_beginning.png"/>
+								</include>
+								<textcolor>$INFO[Skin.String(BingieButtonTextColor)]</textcolor>
+								<focusedcolor>$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]</focusedcolor>
+								<texturefocus border="10" background="true" colordiffuse="$INFO[Skin.String(ViewDetailsBorderFocusColor)]">bingie/border/default_button_focus.png</texturefocus>
+								<texturenofocus/>
+								<height>52</height>
+								<width>224</width>
+								<aligny>center</aligny>
+								<align>left</align>
+								<textoffsetx>54</textoffsetx>
+								<textoffsety>7</textoffsety>
+								<textwidth>158</textwidth>
+								<label>Try another source</label>
+								<radioposx>14</radioposx>
+								<radiowidth>22</radiowidth>
+								<radioheight>22</radioheight>
+								<onclick condition="$EXP[IsTvShowDBType]">RunScript(plugin.video.8nime.bingie.helper,action=play_alt,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=tv)</onclick>
+								<onclick condition="$EXP[IsMovieDBType]">RunScript(plugin.video.8nime.bingie.helper,action=play_alt,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=movie)</onclick>
+								<onclick condition="$EXP[IsEpisodeDBType]">RunScript(plugin.video.8nime.bingie.helper,action=play_alt,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],tmdb_type=tv)</onclick>
+							</control>
 							
 						</control>
 						
@@ -2163,6 +2190,25 @@
 								<onclick condition="$EXP[IsMovieDBType]">Runscript(plugin.video.8nime.bingie.helper,refresh_details,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=movie)</onclick>
 								<onclick condition="$EXP[IsSeasonDBType]">Runscript(plugin.video.8nime.bingie.helper,refresh_details,type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$INFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season])</onclick>
 								<onclick condition="$EXP[IsEpisodeDBType]">Runscript(plugin.video.8nime.bingie.helper,refresh_details,type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$INFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])</onclick>
+							</control>
+							<!-- Try another source: one-shot playback provider pick -->
+							<control type="radiobutton" id="614">
+								<visible>Skin.HasSetting(videoinfo_button_refresh)</visible>
+								<visible>String.StartsWith(ListItem.FolderPath,plugin://plugin.video.8nime.bingie.helper)</visible>
+								<visible>!$EXP[IsSetDBType]</visible>
+								<include>Bingie_InfoDialog_Button_Default_Defs</include>
+								<include content="Bingie_InfoDialog_Button_Texture">
+									<param name="radiotexture" value="dialogs/videoinfo/info/play_beginning.png"/>
+								</include>
+								<label>Try another source</label>
+								<radioposy>23</radioposy>
+								<radioposx>18</radioposx>
+								<radiowidth>22</radiowidth>
+								<radioheight>22</radioheight>
+								<onclick condition="$EXP[IsTvShowDBType]">RunScript(plugin.video.8nime.bingie.helper,action=play_alt,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=tv)</onclick>
+								<onclick condition="$EXP[IsMovieDBType]">RunScript(plugin.video.8nime.bingie.helper,action=play_alt,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=movie)</onclick>
+								<onclick condition="$EXP[IsSeasonDBType]">RunScript(plugin.video.8nime.bingie.helper,action=play_alt,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],tmdb_type=tv)</onclick>
+								<onclick condition="$EXP[IsEpisodeDBType]">RunScript(plugin.video.8nime.bingie.helper,action=play_alt,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],tmdb_type=tv)</onclick>
 							</control>
 						</control>
 						<!-- progress bar for resume buttons -->
