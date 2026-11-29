@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- BINGIE power menu (8nime): "Exit" instead of "Exit Bingie", plus a
-     "Change provider" entry below Settings that opens the 8nime Bingie Helper
+     "8nime settings" entry below Settings that opens the 8nime Bingie Helper
      addon settings (where the playback provider — Otaku/WNT2/FANime F — lives). -->
 <shortcuts>
 	<shortcut>
@@ -13,7 +13,7 @@
 	</shortcut>
 	<shortcut>
 		<defaultID>changeprovider</defaultID>
-		<label>Change provider</label>
+		<label>8nime settings</label>
 		<label2 />
 		<icon>common/settings1.png</icon>
 		<thumb />

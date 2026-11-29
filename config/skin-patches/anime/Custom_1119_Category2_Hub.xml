@@ -118,7 +118,6 @@
                 <onclick>SetProperty(categorypath,$VAR[ActionAdvantureTVShowsWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 			<item id="2">
@@ -131,7 +130,6 @@
                 <onclick>SetProperty(categorypath,$VAR[AnimationTVShowsWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 			<item id="3">
@@ -144,7 +142,6 @@
                 <onclick>SetProperty(categorypath,$VAR[ComedyTVShowsWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 			<item id="4">
@@ -157,7 +154,6 @@
                 <onclick>SetProperty(categorypath,$VAR[DramaTVShowsWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 			<item id="5">
@@ -170,7 +166,6 @@
                 <onclick>SetProperty(categorypath,$VAR[FantasyMoviesWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 			<item id="6">
@@ -183,7 +178,6 @@
                 <onclick>SetProperty(categorypath,$VAR[RomanceTVShowsWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 			<item id="7">
@@ -196,7 +190,6 @@
                 <onclick>SetProperty(categorypath,$VAR[SciFiFantasyTVShowsWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 			<item id="8">
@@ -209,7 +202,6 @@
                 <onclick>SetProperty(categorypath,$VAR[HorrorTVShowsWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 			<item id="9">
@@ -222,7 +214,6 @@
                 <onclick>SetProperty(categorypath,$VAR[MysteryTVShowsWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 			<item id="10">
@@ -235,7 +226,6 @@
                 <onclick>SetProperty(categorypath,$VAR[ThrillerMoviesWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 			<item id="11">
@@ -248,7 +238,6 @@
                 <onclick>SetProperty(categorypath,$VAR[FamilyTVShowsWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 			<item id="12">
@@ -261,7 +250,6 @@
                 <onclick>SetProperty(categorypath,$VAR[WarPoliticsTVShowsWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 			<item id="13">
@@ -274,7 +262,6 @@
                 <onclick>SetProperty(categorypath,$VAR[CrimeTVShowsWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 			<item id="14">
@@ -287,7 +274,6 @@
                 <onclick>SetProperty(categorypath,$VAR[AnimeMoviesWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 			<item id="15">
@@ -300,7 +286,6 @@
                 <onclick>SetProperty(categorypath,$VAR[WesternTVShowsWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 			<item id="16">
@@ -313,7 +298,6 @@
                 <onclick>SetProperty(categorypath,$VAR[EcchiTVShowsWidget],home)</onclick>
                 <onclick>SetProperty(categorypage,1,home)</onclick>
                 <onclick>AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick>AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <onclick>ActivateWindow(1117,return)</onclick>
             </item>
 

@@ -54,9 +54,11 @@
                      &pager=true: the helper appends Previous /
                      Next tiles that carry the target page in ListItem.Property(pager_page);
                    * Kodi keeps the focused INDEX across a content refresh, so after a page
-                     change focus would stay on the old row/tile. Two delayed SetFocus alarms
-                     (1s, then 3s for slow devices) send it back to the first result once
-                     the new page has loaded. The 1119 tiles do the same when a category opens.
+                     change focus would stay on the old row/tile. A single delayed SetFocus
+                     alarm (1s) sends it back to the first result once the new page has
+                     loaded. No second (3s) alarm: it
+                     fired after the user had already moved. The 1119 tiles do the same
+                     when a category opens.
                    * &page= follows Window(Home).Property(categorypage); changing it
                      re-evaluates this path, so the container reloads that page. The 1119
                      genre tiles reset it to 1. -->
@@ -79,7 +81,6 @@
                 </include>
                 <onclick condition="String.IsEqual(Container(117).ListItem.Property(pager),next) | String.IsEqual(Container(117).ListItem.Property(pager),prev)">SetProperty(categorypage,$INFO[Container(117).ListItem.Property(pager_page)],home)</onclick>
                 <onclick condition="String.IsEqual(Container(117).ListItem.Property(pager),next) | String.IsEqual(Container(117).ListItem.Property(pager),prev)">AlarmClock(catfocus1,"SetFocus(117,0,absolute)",00:01,silent)</onclick>
-                <onclick condition="String.IsEqual(Container(117).ListItem.Property(pager),next) | String.IsEqual(Container(117).ListItem.Property(pager),prev)">AlarmClock(catfocus2,"SetFocus(117,0,absolute)",00:03,silent)</onclick>
                 <content browse="never" sortby="$INFO[Skin.String(1_widgetsortby)]" sortorder="$INFO[Skin.String(1_widgetsortorder)]" limit="100" target="$INFO[Skin.String(1_widgettarget)]">$INFO[Window(Home).Property(categorypath)]&amp;sort_by=primary_release_date.desc&amp;limit=30&amp;pager=true&amp;page=$INFO[Window(Home).Property(categorypage)]</content>
             </control>
 <!-- Empty Category -->

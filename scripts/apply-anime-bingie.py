@@ -1131,9 +1131,14 @@ def verify_live_profile(kodi_home: Path) -> list[str]:
         "powermenu.DATA.xml: 'Exit' label (not 'Exit Bingie' #31160)",
         "<label>Exit</label>" in power_data and "$LOCALIZE[31160]" not in power_data,
     )
+    dialog_info_data = (skin / "1080i" / "IncludesDialogVideoInfo.xml").read_text(encoding="utf-8")
     ok(
-        "powermenu.DATA.xml: 'Change provider' opens helper settings",
-        "Change provider" in power_data
+        "IncludesDialogVideoInfo.xml: rating buttons no longer need an AniList token (local no-account mode)",
+        "AniListBingieHelper.HasToken" not in dialog_info_data,
+    )
+    ok(
+        "powermenu.DATA.xml: '8nime settings' opens helper settings",
+        "<label>8nime settings</label>" in power_data
         and "Addon.OpenSettings(%s)" % ANILIST_HELPER_ID in power_data,
     )
 
@@ -1270,6 +1275,25 @@ def verify_live_profile(kodi_home: Path) -> list[str]:
         "1117 browse uses AniList helper (not TMDb/Otaku)",
         "plugin.video.otaku" not in cat_browse
         and "plugin.video.tmdb.bingie.helper" not in cat_browse,
+    )
+    ok(
+        "info dialog closes 1190 with the built-in Dialog.Close (no RunScript spawn for a pure close)",
+        "RunScript(plugin.video.8nime.bingie.helper,close_dialog=1190)" not in dlg
+        and dlg.count("Dialog.Close(1190)") == 10,
+    )
+    ok(
+        "info dialog favourite button reads 'Add to My List' / 'Remove from My List' (matches the Home row)",
+        "<value>Add to My List</value>" in dlg
+        and '">Remove from My List</value>' in dlg
+        and "From Favorite" not in dlg
+        and "To Favorite" not in dlg,
+    )
+    ok(
+        "1119 category tiles and 1117 pager keep only the 1s SetFocus(117) alarm (no 3s alarm pulling focus back)",
+        "catfocus2" not in cat_hub
+        and "catfocus2" not in cat_browse
+        and cat_hub.count("AlarmClock(catfocus1,") == 16
+        and cat_browse.count("AlarmClock(catfocus1,") == 1,
     )
 
     if MEDIA_SRC.is_dir():
