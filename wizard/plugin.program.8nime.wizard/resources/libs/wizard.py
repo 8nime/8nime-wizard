@@ -107,6 +107,60 @@ def restore_anilist_login(saved):
     logging.log("Keep AniList Login: restored token into %d addon(s)" % restored)
 
 
+# The helper add-on's own user data (My List members and ratings AniList cannot hold, watch
+# progress, resume points, hidden Continue Watching entries, artwork choices). A build install
+# wipes userdata; for someone using the build without an AniList account these files are the
+# ONLY copy, so they are carried across the wipe. Caches are not kept (they rebuild themselves).
+LOCAL_DATA_ADDON = "plugin.video.8nime.bingie.helper"
+LOCAL_DATA_FILES = (
+    "favorites.json",
+    "progress.json",
+    "resume.json",
+    "hidden.json",
+    "list_status.json",
+    "art_overrides.json",
+)
+
+
+def _local_data_dir():
+    return os.path.join(CONFIG.USERDATA, "addon_data", LOCAL_DATA_ADDON)
+
+
+def save_local_data():
+    """Read the helper's local user-data files before a wipe (returns {filename: bytes})."""
+    saved = {}
+    for name in LOCAL_DATA_FILES:
+        path = os.path.join(_local_data_dir(), name)
+        try:
+            with open(path, "rb") as handle:
+                data = handle.read()
+        except (OSError, IOError):
+            continue
+        if data:
+            saved[name] = data
+    if saved:
+        logging.log("Keep local data: saved %d helper file(s)" % len(saved))
+    return saved
+
+
+def restore_local_data(saved):
+    """Write the saved helper files back after a build extract."""
+    if not saved:
+        return 0
+    folder = _local_data_dir()
+    os.makedirs(folder, exist_ok=True)
+    restored = 0
+    for name, data in saved.items():
+        try:
+            with open(os.path.join(folder, name), "wb") as handle:
+                handle.write(data)
+            restored += 1
+        except (OSError, IOError):
+            logging.log("Keep local data: could not restore %s" % name)
+    logging.log("Keep local data: restored %d helper file(s)" % restored)
+    return restored
+
+
 class Wizard:
 
     def __init__(self):
@@ -182,6 +236,7 @@ class Wizard:
                 return
                 
             saved_login = save_anilist_login()
+            saved_local = save_local_data()
 
             install.wipe()
 
@@ -192,6 +247,7 @@ class Wizard:
             percent, errors, error = extract.all(lib, CONFIG.HOME, title=title)
 
             restore_anilist_login(saved_login)
+            restore_local_data(saved_local)
             
             skin.skin_to_default('Build Install')
 
